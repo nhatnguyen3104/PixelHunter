@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Upgrade" format=3]
+
+[ext_resource type="Script" path="res://upgrades/upgrade.gd" id="1_l4por"]
+
+[resource]
+script = ExtResource("1_l4por")
+id = &"max_hp"
+title = "Max HP"
+description = "+{value} max HP, healed at once"
+stat = 2
+amounts = PackedFloat32Array(20, 35, 60)
+is_percent = false

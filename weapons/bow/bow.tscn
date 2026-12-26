@@ -1,0 +1,21 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://weapons/bow/bow.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://weapons/bow/arrow.tscn" id="2_arrow"]
+[ext_resource type="Texture2D" path="res://art/weapons/bow_placeholder.png" id="3_tex"]
+[ext_resource type="Resource" path="res://data/bow_attack.tres" id="4_attack"]
+[ext_resource type="Resource" path="res://data/upgrades/bow_pool.tres" id="5_pool"]
+
+[node name="Bow" type="Node2D"]
+script = ExtResource("1_script")
+attack = ExtResource("4_attack")
+upgrade_pool = ExtResource("5_pool")
+attack_speed = 1.5
+attack_range = 180.0
+arrow_scene = ExtResource("2_arrow")
+
+[node name="Pivot" type="Node2D" parent="."]
+
+[node name="Sprite" type="Sprite2D" parent="Pivot"]
+position = Vector2(8, 0)
+texture = ExtResource("3_tex")

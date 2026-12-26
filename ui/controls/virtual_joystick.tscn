@@ -1,0 +1,46 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://ui/controls/virtual_joystick.gd" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="base"]
+bg_color = Color(1, 1, 1, 0.1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 0.45)
+corner_radius_top_left = 48
+corner_radius_top_right = 48
+corner_radius_bottom_right = 48
+corner_radius_bottom_left = 48
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="tip"]
+bg_color = Color(1, 1, 1, 0.55)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="tip_pressed"]
+bg_color = Color(1, 0.82, 0.2, 0.85)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+anti_aliasing = false
+
+[node name="VirtualJoystick" type="VirtualJoystick"]
+anchors_preset = 0
+offset_right = 320.0
+offset_bottom = 270.0
+theme_override_styles/normal_joystick = SubResource("base")
+theme_override_styles/pressed_joystick = SubResource("base")
+theme_override_styles/normal_tip = SubResource("tip")
+theme_override_styles/pressed_tip = SubResource("tip_pressed")
+joystick_mode = 1
+joystick_size = 96.0
+tip_size = 40.0
+deadzone_ratio = 0.0
+script = ExtResource("1_script")

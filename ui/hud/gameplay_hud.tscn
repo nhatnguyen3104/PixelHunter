@@ -1,0 +1,89 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://ui/hud/gameplay_hud.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://ui/controls/virtual_joystick.tscn" id="2_stick"]
+
+[sub_resource type="StyleBoxFlat" id="hp_back"]
+bg_color = Color(0, 0, 0, 0.6)
+
+[sub_resource type="StyleBoxFlat" id="hp_fill"]
+bg_color = Color(0.75, 0.2, 0.25, 1)
+
+[node name="GameplayHud" type="CanvasLayer"]
+script = ExtResource("1_script")
+
+[node name="MoveJoystick" parent="." instance=ExtResource("2_stick")]
+anchors_preset = -1
+anchor_top = 0.25
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+initial_offset_ratio = Vector2(0.28, 0.68)
+action_left = &"move_left"
+action_right = &"move_right"
+action_up = &"move_up"
+action_down = &"move_down"
+
+[node name="AimJoystick" parent="." instance=ExtResource("2_stick")]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+initial_offset_ratio = Vector2(0.72, 0.52)
+action_left = &"aim_left"
+action_right = &"aim_right"
+action_up = &"aim_up"
+action_down = &"aim_down"
+
+[node name="XpBar" type="ProgressBar" parent="."]
+unique_name_in_owner = true
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 6.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 1
+show_percentage = false
+
+[node name="HealthBar" type="ProgressBar" parent="."]
+unique_name_in_owner = true
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 184.0
+offset_bottom = 34.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("hp_back")
+theme_override_styles/fill = SubResource("hp_fill")
+show_percentage = false
+
+[node name="HealthLabel" type="Label" parent="."]
+unique_name_in_owner = true
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 184.0
+offset_bottom = 34.0
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LevelLabel" type="Label" parent="."]
+unique_name_in_owner = true
+offset_left = 24.0
+offset_top = 38.0
+offset_right = 184.0
+offset_bottom = 58.0
+
+[node name="ProgressLabel" type="Label" parent="."]
+unique_name_in_owner = true
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -224.0
+offset_top = 16.0
+offset_right = -24.0
+offset_bottom = 40.0
+grow_horizontal = 0
+horizontal_alignment = 2

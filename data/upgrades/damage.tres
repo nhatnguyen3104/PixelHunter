@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Upgrade" format=3]
+
+[ext_resource type="Script" path="res://upgrades/upgrade.gd" id="1_ep6jo"]
+
+[resource]
+script = ExtResource("1_ep6jo")
+id = &"damage"
+title = "Damage"
+description = "+{value} damage"
+amounts = PackedFloat32Array(0.15, 0.25, 0.4)
