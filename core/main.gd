@@ -9,7 +9,7 @@ const GAMEPLAY: PackedScene = preload("res://gameplay/gameplay.tscn")
 const RESULT: PackedScene = preload("res://ui/result/result_screen.tscn")
 const ENDLESS: RunConfig = preload("res://data/modes/endless.tres")
 # Held here so the saved preference stays applied to the shared resource.
-const AIM: AimSettings = preload("res://data/aim_settings.tres")
+var _aim: AimSettings = preload("res://data/aim_settings.tres")
 
 var _screen: Node
 var _weapon := 0
@@ -17,7 +17,7 @@ var _config: RunConfig
 
 
 func _ready() -> void:
-	AIM.preference = SaveGame.aim_preference() as AimSettings.Preference
+	_aim.preference = SaveGame.aim_preference() as AimSettings.Preference
 	var saved := SaveGame.selected_weapon()
 	if MetaProgression.is_weapon_unlocked(saved):
 		_weapon = maxi(MetaProgression.WEAPON_IDS.find(saved), 0)

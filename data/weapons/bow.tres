@@ -1,20 +1,20 @@
-[gd_resource type="Resource" script_class="WeaponData" format=3]
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://b05g066fo00ba"]
 
 [ext_resource type="PackedScene" path="res://weapons/bow/arrow.tscn" id="1_arrow"]
-[ext_resource type="Script" path="res://weapons/behaviors/projectile_behavior.gd" id="2_behavior"]
-[ext_resource type="Script" path="res://weapons/weapon_data.gd" id="3_data"]
-[ext_resource type="Texture2D" path="res://art/weapons/bow_placeholder.png" id="4_tex"]
+[ext_resource type="Script" uid="uid://dvcv6egpvaukn" path="res://weapons/behaviors/projectile_behavior.gd" id="2_behavior"]
+[ext_resource type="Script" uid="uid://c447imdc3cba0" path="res://weapons/weapon_data.gd" id="3_data"]
+[ext_resource type="Texture2D" uid="uid://vddmq16ihgn2" path="res://art/weapons/bow_placeholder.png" id="4_tex"]
 [ext_resource type="Resource" path="res://data/upgrades/bow_pool.tres" id="5_pool"]
-[ext_resource type="Script" path="res://weapons/skills/rain_of_arrows.gd" id="6_skill"]
-
-[sub_resource type="Resource" id="behavior"]
-script = ExtResource("2_behavior")
-projectile_scene = ExtResource("1_arrow")
+[ext_resource type="Script" uid="uid://r48ge8pd85m3" path="res://weapons/skills/rain_of_arrows.gd" id="6_skill"]
 
 [sub_resource type="Resource" id="skill"]
 script = ExtResource("6_skill")
 skill_name = "Rain"
 cooldown = 9.0
+
+[sub_resource type="Resource" id="behavior"]
+script = ExtResource("2_behavior")
+projectile_scene = ExtResource("1_arrow")
 
 [resource]
 script = ExtResource("3_data")

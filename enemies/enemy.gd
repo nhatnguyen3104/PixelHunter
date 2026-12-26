@@ -19,6 +19,8 @@ const CHAIN_TARGETS := 2
 @export var data: EnemyData
 @export var elite: EliteData
 var health_scale := 1.0
+var damage_scale := 1.0
+var speed_scale := 1.0
 var target: Player
 
 # Behavior state. Behaviors are shared, so it lives here.
@@ -126,7 +128,7 @@ func _add_warning(warning: Telegraph, at: Vector2, time: float) -> void:
 
 
 func _apply_data() -> void:
-	var damage_scale := elite.damage_scale if elite else 1.0
+	var total_damage := damage_scale * (elite.damage_scale if elite else 1.0)
 	health.max_health = roundi(data.max_health * health_scale * (elite.health_scale if elite else 1.0))
 	health.reset()
 	_knockback.resistance = data.knockback_resistance
@@ -141,10 +143,10 @@ func _apply_data() -> void:
 	_set_shape($ContactDamage/CollisionShape2D, data.body_radius + 1.0, -data.body_radius - 2.0)
 
 	_attack_stats = AttackStats.new()
-	_attack_stats.damage = roundi(data.attack_damage * damage_scale)
+	_attack_stats.damage = roundi(data.attack_damage * total_damage)
 	_attack_stats.knockback = 160.0
 	var touch := _attack_stats.duplicate() as AttackStats
-	touch.damage = roundi(data.contact_damage * damage_scale)
+	touch.damage = roundi(data.contact_damage * total_damage)
 	_contact.attack = touch
 	_contact.interval = data.attack_cooldown
 	($HealthBar as EnemyHealthBar).configure(height, data.body_radius * 2.0 + 2.0)
@@ -178,6 +180,8 @@ func _physics_process(delta: float) -> void:
 		if elite and elite.ability:
 			elite.ability.tick(self, delta)
 	desired *= 1.0 - _slow
+	if can_detour:
+		desired *= speed_scale
 	if can_detour and _detour_time > 0.0 and not desired.is_zero_approx():
 		_detour_time -= delta
 		desired = _detour * desired.length()
