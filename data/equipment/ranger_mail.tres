@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://equipment/equipment_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://art/icons/gear_armor_placeholder.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = "ranger_mail"
+display_name = "Ranger Mail"
+description = "Light rings, solid protection."
+icon = ExtResource("2")
+slot = 2
+rarity = 1
+stats = {
+2: 30.0,
+8: 1.0
+}

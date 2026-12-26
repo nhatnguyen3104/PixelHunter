@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://equipment/equipment_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://art/icons/gear_weapon_placeholder.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = "hunter_grip"
+display_name = "Hunter's Grip"
+description = "A steady wrap for bow or staff."
+icon = ExtResource("2")
+slot = 0
+rarity = 0
+stats = {
+0: 0.08
+}

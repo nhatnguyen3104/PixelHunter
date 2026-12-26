@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://equipment/equipment_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://art/icons/gear_weapon_placeholder.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = "ember_core"
+display_name = "Ember Core"
+description = "Your hits set enemies burning."
+icon = ExtResource("2")
+slot = 0
+rarity = 3
+stats = {
+0: 0.15,
+13: 0.15
+}

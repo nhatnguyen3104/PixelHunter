@@ -21,11 +21,15 @@ func _ready() -> void:
 		"Enemies defeated %d" % summary.kills,
 		"Highest level %d" % summary.level,
 		"Elites %d   Bosses %d" % [summary.elites, summary.bosses],
-		"Coins earned %d" % summary.coins,
+		"Gold +%d   Materials +%d" % [summary.coins, summary.materials],
 	])
 	if summary.endless:
 		lines.append("Best time %s%s" % [RunSummary.format_time(summary.best_time),
 				"  NEW!" if summary.new_record else ""])
+	# Capped so the buttons stay on screen after a long endless run.
+	lines.append_array(summary.unlocks.slice(0, 4))
+	if summary.unlocks.size() > 4:
+		lines.append("...and %d more" % (summary.unlocks.size() - 4))
 	MenuUi.label(box, "\n".join(lines))
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER

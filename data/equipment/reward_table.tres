@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="RewardTable" format=3]
+
+[ext_resource type="Script" path="res://equipment/reward_table.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+stage_items = {
+"greenwood_1": "leather_cap",
+"greenwood_2": "worn_boots",
+"greenwood_3": "padded_vest",
+"greenwood_4": "hunter_grip",
+"greenwood_5": "guardian_bark"
+}
+stage_weapons = {
+"greenwood_2": "mage_staff"
+}
