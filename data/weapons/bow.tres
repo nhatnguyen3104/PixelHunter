@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="PackedScene" path="res://weapons/bow/arrow.tscn" id="1_0l383"]
+[ext_resource type="Script" path="res://weapons/behaviors/projectile_behavior.gd" id="2_redla"]
+[ext_resource type="Script" path="res://weapons/weapon_data.gd" id="3_2hkv3"]
+[ext_resource type="Texture2D" path="res://art/weapons/bow_placeholder.png" id="4_fxw16"]
+[ext_resource type="Resource" path="res://data/upgrades/bow_pool.tres" id="5_gm5bu"]
+
+[sub_resource type="Resource" id="Resource_vk2m4"]
+script = ExtResource("2_redla")
+projectile_scene = ExtResource("1_0l383")
+
+[resource]
+script = ExtResource("3_2hkv3")
+weapon_name = "Bow"
+texture = ExtResource("4_fxw16")
+crit_chance = 0.15
+knockback = 90.0
+attack_speed = 1.5
+attack_range = 180.0
+projectile_speed = 320.0
+behavior = SubResource("Resource_vk2m4")
+upgrade_pool = ExtResource("5_gm5bu")

@@ -5,8 +5,10 @@ extends Node2D
 
 signal run_finished(summary: RunSummary)
 
-## The weapon scene the player starts with.
-@export var starting_weapon: PackedScene
+const WEAPON := preload("res://weapons/weapon.tscn")
+
+## The weapon the player starts with.
+@export var starting_weapon: WeaponData
 
 var _summary := RunSummary.new()
 
@@ -21,7 +23,10 @@ var _summary := RunSummary.new()
 
 func _ready() -> void:
 	if starting_weapon:
-		_player.equip(starting_weapon.instantiate() as Weapon)
+		var weapon: Weapon = WEAPON.instantiate()
+		weapon.data = starting_weapon
+		_player.equip(weapon)
+		_input.skill_pressed.connect(weapon.use_skill)
 	_limit_camera()
 	($AimIndicator as AimIndicator).setup(_player.aim)
 

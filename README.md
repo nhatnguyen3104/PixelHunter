@@ -78,9 +78,23 @@ Placeholder art: `art/player/player_placeholder.png`, 24x24 frames. To replace i
 Targets are physics bodies on layer 3 (enemy), optionally with a `Health` child. Preference (hybrid, auto only, manual only) is in `data/aim_settings.tres`.
 
 ## Weapons
-`weapons/weapon.gd` handles cooldown and when to attack; subclasses override `_perform_attack(direction)`. A weapon gets an `AimController` through `setup()` and never references the player. Stats are on the weapon scene. `gameplay.tscn` chooses the starting weapon.
+| Part | Role |
+|---|---|
+| `weapons/weapon_data.gd` (`WeaponData`) | Definition: name, art, damage, speed, range, projectile speed, behavior, skill, upgrade pool |
+| `weapons/weapon.gd` + `weapon.tscn` | Runtime: cooldowns and the current, upgradeable stats |
+| `weapons/behaviors/` | What one attack does (`ProjectileBehavior` so far) |
+| `weapons/skills/` | `ActiveSkill` base; no skills yet |
 
-Enemies are bodies on layer 3 (for aiming) with a `Hurtbox` on layer 5 (for damage).
+`data/weapons/bow.tres` is the Archer's bow. `starting_weapon` on the Gameplay node picks the weapon.
+
+### New weapon
+1. In `data/weapons/`: **New > Resource > WeaponData**.
+2. Set name, texture, damage, attack speed and range.
+3. **Behavior**: New ProjectileBehavior, assign a `projectile_scene`, and set **Projectile Speed** above 0. For your own arrow or bolt, make a scene inherited from `combat/projectile/projectile.tscn`.
+4. Optionally create an `UpgradePool` and assign it.
+5. Drag the file onto **Starting Weapon** in `gameplay/gameplay.tscn`.
+
+A new way of attacking (such as a melee swing) is a script extending `AttackBehavior`. Behaviors and skills are shared, so keep runtime state out of them.
 
 ## Combat
 - `combat/attack_stats.gd`: damage, multiplier, critical hits, knockback, element. Instances are in `data/`.
