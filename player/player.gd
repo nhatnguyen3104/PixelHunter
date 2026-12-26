@@ -9,6 +9,10 @@ signal died
 
 enum State { IDLE, MOVE, ATTACK, HURT, DEAD }
 
+## Limits that keep stacked defensive upgrades from making the player immortal.
+const MAX_REDUCTION := 0.6
+const MAX_DODGE := 0.5
+
 @export_group("Movement")
 ## Top speed in pixels per second.
 @export_range(0.0, 500.0) var move_speed := 90.0
@@ -28,7 +32,13 @@ var facing := Vector2.RIGHT
 var state := State.IDLE
 ## The equipped weapon, or null.
 var weapon: Weapon
+## Upgrades taken this run.
+var run_stats := RunStats.new()
 
+# Walking speed and max health before upgrades.
+var _base_move_speed := 0.0
+var _base_max_health := 0
+var _healing := 0.0
 # Velocity from walking alone, without knockback.
 var _walk_velocity := Vector2.ZERO
 
@@ -42,8 +52,11 @@ var _walk_velocity := Vector2.ZERO
 
 
 func _ready() -> void:
+	_base_move_speed = move_speed
+	_base_max_health = health.max_health
 	health.damaged.connect(_on_damaged)
 	_hurtbox.hit.connect(_on_hit)
+	_hurtbox.dodged.connect(_on_dodged)
 	health.depleted.connect(_on_depleted)
 	_visual.animation_finished.connect(_on_animation_finished)
 	_visual.show_state(state)
@@ -53,6 +66,7 @@ func _physics_process(delta: float) -> void:
 	if state == State.DEAD:
 		return
 
+	_regenerate(delta)
 	aim_direction = aim.direction if aim.is_engaged() else Vector2.ZERO
 	var direction := _movement_direction()
 	var rate := friction if direction.is_zero_approx() else acceleration
@@ -74,13 +88,37 @@ func equip(new_weapon: Weapon) -> void:
 	weapon = new_weapon
 	_weapon_socket.add_child(weapon)
 	weapon.setup(aim)
+	weapon.apply_stats(run_stats)
 	weapon.attacked.connect(attack.unbind(1))
+
+
+## Recalculates everything upgrades can change.
+func refresh_stats() -> void:
+	move_speed = _base_move_speed * (1.0 + run_stats.total(Upgrade.Stat.MOVE_SPEED))
+	var max_health := _base_max_health + roundi(run_stats.total(Upgrade.Stat.MAX_HP))
+	health.raise_max(max_health - health.max_health)
+	_hurtbox.flat_reduction = roundi(run_stats.total(Upgrade.Stat.DEFENSE))
+	_hurtbox.damage_taken_multiplier = 1.0 - minf(run_stats.total(Upgrade.Stat.DAMAGE_REDUCTION), MAX_REDUCTION)
+	_hurtbox.dodge_chance = minf(run_stats.total(Upgrade.Stat.DODGE), MAX_DODGE)
+	if weapon:
+		weapon.apply_stats(run_stats)
 
 
 ## Plays the attack animation. The weapon does the actual attack.
 func attack() -> void:
 	if state == State.IDLE or state == State.MOVE:
 		_set_state(State.ATTACK)
+
+
+func _regenerate(delta: float) -> void:
+	if health.current >= health.max_health:
+		_healing = 0.0
+		return
+	_healing += run_stats.total(Upgrade.Stat.REGEN) * delta
+	if _healing >= 1.0:
+		var whole := int(_healing)
+		_healing -= whole
+		health.heal(whole)
 
 
 ## Input limited to length 1, so diagonals are no faster than straight lines.
@@ -111,6 +149,10 @@ func _stop_at_walls() -> void:
 func _on_hit(info: DamageInfo, _dealt: int) -> void:
 	if not health.is_depleted():
 		_knockback.push(info.knockback)
+
+
+func _on_dodged() -> void:
+	Burst.spawn(get_parent(), position + AreaDamage.HIT_HEIGHT, 12.0, Color(0.4, 0.95, 1.0))
 
 
 func _locomotion_state() -> State:

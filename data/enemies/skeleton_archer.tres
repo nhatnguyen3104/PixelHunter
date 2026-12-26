@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://art/enemies/skeleton_placeholder.png" id="2"]
+[ext_resource type="Resource" path="res://data/enemies/shoot.tres" id="3"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Skeleton Archer"
+texture = ExtResource("2")
+behavior = ExtResource("3")
+max_health = 24
+move_speed = 32.0
+contact_damage = 6
+attack_damage = 9
+attack_cooldown = 2.2
+xp_value = 4
+unlock_time = 50.0
+spawn_weight = 2.0

@@ -1,12 +1,17 @@
 [gd_resource type="Resource" script_class="Upgrade" format=3]
 
-[ext_resource type="Script" path="res://upgrades/upgrade.gd" id="1_p3i22"]
+[ext_resource type="Script" path="res://upgrades/upgrade.gd" id="1"]
+[ext_resource type="Texture2D" path="res://art/icons/offensive_placeholder.png" id="2"]
 
 [resource]
-script = ExtResource("1_p3i22")
+script = ExtResource("1")
 id = &"crit_chance"
 title = "Critical Chance"
 description = "+{value} critical chance"
+icon = ExtResource("2")
+category = 0
 stat = 4
-amounts = PackedFloat32Array(0.05, 0.08, 0.12)
+amounts = PackedFloat32Array(0.05, 0.08, 0.12, 0.18)
+is_percent = true
 max_stacks = 6
+weapons = PackedStringArray()

@@ -5,8 +5,7 @@ extends Node
 const CHOICES := 3
 
 @export var general_pool: UpgradePool
-## Chance weights for Common, Rare, Epic.
-@export var rarity_weights := PackedFloat32Array([70.0, 25.0, 5.0])
+@export var rarity_table: RarityTable = preload("res://data/upgrades/rarity_table.tres")
 
 var _player: Player
 var _screen: LevelUpScreen
@@ -32,11 +31,15 @@ func _offer() -> void:
 	if _pending <= 0 or not _choices.is_empty() or _player.health.is_depleted():
 		return
 	var pools: Array[UpgradePool] = [general_pool]
+	var weapon_name := ""
 	if _player.weapon:
 		pools.append(_player.weapon.upgrade_pool)
-	_choices = UpgradePool.roll(pools, CHOICES, _stacks, rarity_weights)
+		weapon_name = _player.weapon.data.weapon_name
+	_choices = UpgradePool.roll(pools, CHOICES, _stacks, rarity_table, weapon_name)
 	if _choices.is_empty():
+		# Everything is maxed: carry on without a panel.
 		_pending = 0
+		_screen.close()
 		get_tree().paused = false
 		return
 	get_tree().paused = true
@@ -48,7 +51,7 @@ func _on_chosen(index: int) -> void:
 		return
 	var choice := _choices[index]
 	choice.upgrade.apply(_player, choice.rarity)
-	_stacks[choice.upgrade.id] = _stacks.get(choice.upgrade.id, 0) + 1
+	_stacks[choice.upgrade.id] = choice.level + 1
 	_choices = []
 	_pending -= 1
 	_screen.close()

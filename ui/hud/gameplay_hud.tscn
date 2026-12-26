@@ -1,7 +1,8 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://ui/hud/gameplay_hud.gd" id="1_script"]
 [ext_resource type="PackedScene" path="res://ui/controls/virtual_joystick.tscn" id="2_stick"]
+[ext_resource type="Script" path="res://ui/controls/skill_button.gd" id="3_skill"]
 
 [sub_resource type="StyleBoxFlat" id="hp_back"]
 bg_color = Color(0, 0, 0, 0.6)
@@ -87,3 +88,65 @@ offset_right = -24.0
 offset_bottom = 40.0
 grow_horizontal = 0
 horizontal_alignment = 2
+
+[node name="Boss" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -100.0
+offset_top = 16.0
+offset_right = 100.0
+offset_bottom = 48.0
+mouse_filter = 2
+
+[node name="BossBar" type="ProgressBar" parent="Boss"]
+unique_name_in_owner = true
+offset_right = 200.0
+offset_bottom = 10.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 1
+theme_override_styles/background = SubResource("hp_back")
+theme_override_styles/fill = SubResource("hp_fill")
+show_percentage = false
+
+[node name="BossName" type="Label" parent="Boss"]
+unique_name_in_owner = true
+offset_top = 12.0
+offset_right = 200.0
+offset_bottom = 30.0
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1
+
+[node name="SkillButton" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -80.0
+offset_top = -196.0
+offset_right = -24.0
+offset_bottom = -140.0
+mouse_filter = 2
+script = ExtResource("3_skill")
+
+[node name="ObjectiveLabel" type="Label" parent="."]
+unique_name_in_owner = true
+offset_left = 24.0
+offset_top = 58.0
+offset_right = 264.0
+offset_bottom = 78.0
+theme_override_font_sizes/font_size = 12
+
+[node name="PauseButton" type="Control" parent="."]
+unique_name_in_owner = true
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -56.0
+offset_top = 44.0
+offset_right = -24.0
+offset_bottom = 76.0
+mouse_filter = 2
+script = ExtResource("3_skill")

@@ -27,9 +27,13 @@ func _physics_process(delta: float) -> void:
 	_speed += ACCELERATION * delta
 	global_position = global_position.move_toward(_target.global_position, _speed * delta)
 	if global_position.distance_to(_target.global_position) <= PICKUP_DISTANCE:
-		_target.collect_xp(value)
+		_deliver(_target)
 		set_physics_process(false)
 		queue_free()
+
+
+func _deliver(collector: PickupCollector) -> void:
+	collector.collect_xp(value)
 
 
 func _draw() -> void:

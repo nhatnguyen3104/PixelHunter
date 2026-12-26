@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Upgrade" format=3]
+
+[ext_resource type="Script" path="res://upgrades/upgrade.gd" id="1_p3i22"]
+
+[resource]
+script = ExtResource("1_p3i22")
+id = &"crit_chance"
+title = "Critical Chance"
+description = "+{value} critical chance"
+stat = 4
+amounts = PackedFloat32Array(0.05, 0.08, 0.12)
+max_stacks = 6

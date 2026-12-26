@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="UpgradePool" format=3]
+
+[ext_resource type="Script" path="res://upgrades/upgrade_pool.gd" id="pool"]
+[ext_resource type="Script" path="res://upgrades/upgrade.gd" id="upgrade"]
+[ext_resource type="Resource" path="res://data/upgrades/wide_blast.tres" id="wide_blast"]
+
+[resource]
+script = ExtResource("pool")
+upgrades = Array[ExtResource("upgrade")]([ExtResource("wide_blast")])

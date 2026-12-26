@@ -1,12 +1,17 @@
 [gd_resource type="Resource" script_class="Upgrade" format=3]
 
-[ext_resource type="Script" path="res://upgrades/upgrade.gd" id="1_sbl0j"]
+[ext_resource type="Script" path="res://upgrades/upgrade.gd" id="1"]
+[ext_resource type="Texture2D" path="res://art/icons/mobility_placeholder.png" id="2"]
 
 [resource]
-script = ExtResource("1_sbl0j")
+script = ExtResource("1")
 id = &"move_speed"
 title = "Movement Speed"
 description = "+{value} movement speed"
+icon = ExtResource("2")
+category = 2
 stat = 3
-amounts = PackedFloat32Array(0.06, 0.1, 0.15)
+amounts = PackedFloat32Array(0.06, 0.09, 0.12, 0.18)
+is_percent = true
 max_stacks = 5
+weapons = PackedStringArray()

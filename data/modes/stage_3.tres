@@ -1,0 +1,38 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://modes/stage_data.gd" id="root"]
+[ext_resource type="Script" path="res://modes/spawn_config.gd" id="spawncfg"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="enemy"]
+[ext_resource type="Script" path="res://modes/squad_data.gd" id="squad"]
+[ext_resource type="Resource" path="res://data/maps/stage_3.tres" id="map"]
+[ext_resource type="Resource" path="res://data/enemies/elite.tres" id="elite"]
+[ext_resource type="Resource" path="res://data/enemies/slime.tres" id="slime"]
+[ext_resource type="Resource" path="res://data/enemies/goblin.tres" id="goblin"]
+[ext_resource type="Resource" path="res://data/enemies/wolf.tres" id="wolf"]
+[ext_resource type="Resource" path="res://data/enemies/skeleton_archer.tres" id="skeleton_archer"]
+[ext_resource type="Resource" path="res://data/enemies/forest_brute.tres" id="forest_brute"]
+[ext_resource type="Resource" path="res://data/enemies/forest_guardian.tres" id="forest_guardian"]
+[ext_resource type="Script" path="res://modes/objective_data.gd" id="obj"]
+
+[sub_resource type="Resource" id="objective"]
+script = ExtResource("obj")
+type = 0
+target = 45
+
+[sub_resource type="Resource" id="spawn"]
+script = ExtResource("spawncfg")
+roster = Array[ExtResource("enemy")]([ExtResource("slime"), ExtResource("goblin"), ExtResource("skeleton_archer")])
+unlock_scale = 0.3
+max_alive = 22
+elite = ExtResource("elite")
+elite_enemy = ExtResource("goblin")
+elite_interval = 40.0
+
+[resource]
+script = ExtResource("root")
+title = "Old Ruins"
+id = "greenwood_3"
+clear_coins = 90
+map = ExtResource("map")
+spawn = SubResource("spawn")
+objective = SubResource("objective")

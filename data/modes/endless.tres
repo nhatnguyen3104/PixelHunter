@@ -1,0 +1,66 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://modes/endless_data.gd" id="root"]
+[ext_resource type="Script" path="res://modes/spawn_config.gd" id="spawncfg"]
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="enemy"]
+[ext_resource type="Script" path="res://modes/squad_data.gd" id="squad"]
+[ext_resource type="Resource" path="res://data/maps/endless.tres" id="map"]
+[ext_resource type="Resource" path="res://data/enemies/elite.tres" id="elite"]
+[ext_resource type="Resource" path="res://data/enemies/slime.tres" id="slime"]
+[ext_resource type="Resource" path="res://data/enemies/goblin.tres" id="goblin"]
+[ext_resource type="Resource" path="res://data/enemies/wolf.tres" id="wolf"]
+[ext_resource type="Resource" path="res://data/enemies/skeleton_archer.tres" id="skeleton_archer"]
+[ext_resource type="Resource" path="res://data/enemies/forest_brute.tres" id="forest_brute"]
+[ext_resource type="Resource" path="res://data/enemies/forest_guardian.tres" id="forest_guardian"]
+
+[sub_resource type="Resource" id="squad0"]
+script = ExtResource("squad")
+unlock_time = 40.0
+members = Array[ExtResource("enemy")]([ExtResource("goblin"), ExtResource("goblin"), ExtResource("goblin")])
+
+[sub_resource type="Resource" id="squad1"]
+script = ExtResource("squad")
+unlock_time = 75.0
+members = Array[ExtResource("enemy")]([ExtResource("forest_brute"), ExtResource("skeleton_archer"), ExtResource("skeleton_archer")])
+
+[sub_resource type="Resource" id="squad2"]
+script = ExtResource("squad")
+unlock_time = 120.0
+members = Array[ExtResource("enemy")]([ExtResource("wolf"), ExtResource("wolf"), ExtResource("wolf")])
+
+[sub_resource type="Resource" id="squad3"]
+script = ExtResource("squad")
+unlock_time = 200.0
+members = Array[ExtResource("enemy")]([ExtResource("forest_brute"), ExtResource("forest_brute"), ExtResource("wolf"), ExtResource("skeleton_archer")])
+
+[sub_resource type="Resource" id="spawn"]
+script = ExtResource("spawncfg")
+roster = Array[ExtResource("enemy")]([ExtResource("slime"), ExtResource("goblin"), ExtResource("wolf"), ExtResource("skeleton_archer"), ExtResource("forest_brute")])
+unlock_scale = 1.0
+start_interval = 2.0
+end_interval = 0.6
+ramp_seconds = 360.0
+max_alive = 20
+max_alive_per_minute = 4.0
+min_distance = 140.0
+warning_time = 0.9
+squad_interval = 25.0
+health_per_minute = 0.12
+damage_per_minute = 0.08
+speed_per_minute = 0.03
+elite = ExtResource("elite")
+elite_enemy = ExtResource("goblin")
+elite_interval = 60.0
+elite_interval_drop = 5.0
+boss = ExtResource("forest_guardian")
+boss_time = 150.0
+boss_repeat = 150.0
+boss_pauses_waves = true
+squads = Array[ExtResource("squad")]([SubResource("squad0"), SubResource("squad1"), SubResource("squad2"), SubResource("squad3")])
+
+[resource]
+script = ExtResource("root")
+title = "Endless Arena"
+fixed_camera = true
+map = ExtResource("map")
+spawn = SubResource("spawn")

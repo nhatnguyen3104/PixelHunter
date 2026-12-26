@@ -1,0 +1,11 @@
+# Godot editor cache
+.godot/
+
+# Android build output and signing keys
+/android/
+/build/
+*.apk
+*.aab
+*.keystore
+*.jks
+export_credentials.cfg

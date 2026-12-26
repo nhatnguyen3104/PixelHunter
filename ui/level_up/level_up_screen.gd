@@ -6,7 +6,6 @@ signal chosen(index: int)
 
 ## Cards ignore input briefly, so a tap meant for the game picks nothing.
 const INPUT_DELAY := 0.4
-const RARITY_COLORS: Array[Color] = [Color(0.85, 0.85, 0.9), Color(0.4, 0.7, 1.0), Color(0.85, 0.5, 1.0)]
 
 var _tween: Tween
 
@@ -16,7 +15,11 @@ var _tween: Tween
 func _ready() -> void:
 	hide()
 	for i in _cards.size():
-		(_cards[i] as Button).pressed.connect(chosen.emit.bind(i))
+		var card := _cards[i] as Button
+		card.pressed.connect(chosen.emit.bind(i))
+		card.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		card.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
+		card.add_theme_font_size_override(&"font_size", 12)
 
 
 func open(choices: Array[UpgradeChoice]) -> void:
@@ -24,12 +27,18 @@ func open(choices: Array[UpgradeChoice]) -> void:
 		var card := _cards[i] as Button
 		card.visible = i < choices.size()
 		card.disabled = true
-		if card.visible:
-			var choice := choices[i]
-			card.text = "%s\n\n%s\n\n%s" % [Upgrade.Rarity.keys()[choice.rarity],
-					choice.upgrade.title, choice.upgrade.describe(choice.rarity)]
-			for color_name: StringName in [&"font_color", &"font_hover_color", &"font_focus_color", &"font_pressed_color"]:
-				card.add_theme_color_override(color_name, RARITY_COLORS[choice.rarity])
+		if not card.visible:
+			continue
+		var choice := choices[i]
+		var upgrade := choice.upgrade
+		var levels := "Lv %d > %d" % [choice.level, choice.level + 1]
+		if upgrade.max_stacks > 0:
+			levels += " / %d" % upgrade.max_stacks
+		card.icon = upgrade.icon
+		card.text = "%s\n%s\n\n%s\n\n%s" % [Upgrade.Rarity.keys()[choice.rarity],
+				upgrade.title, upgrade.describe(choice.rarity), levels]
+		for color_name: StringName in [&"font_color", &"font_hover_color", &"font_focus_color", &"font_pressed_color"]:
+			card.add_theme_color_override(color_name, choice.color)
 	show()
 	if _tween:
 		_tween.kill()
@@ -40,6 +49,20 @@ func open(choices: Array[UpgradeChoice]) -> void:
 
 func close() -> void:
 	hide()
+
+
+# Buttons only hear the first finger. This covers a second one, for a player
+# whose other thumb is still down.
+func _input(event: InputEvent) -> void:
+	var touch := event as InputEventScreenTouch
+	if not visible or not touch or not touch.pressed or touch.index == 0:
+		return
+	for i in _cards.size():
+		var card := _cards[i] as Button
+		if card.visible and not card.disabled and card.get_global_rect().has_point(touch.position):
+			get_viewport().set_input_as_handled()
+			chosen.emit(i)
+			return
 
 
 func _enable() -> void:

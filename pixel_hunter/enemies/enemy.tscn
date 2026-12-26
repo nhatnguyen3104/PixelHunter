@@ -1,0 +1,74 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://enemies/enemy.gd" id="1_enemy"]
+[ext_resource type="Texture2D" path="res://art/enemies/brute_placeholder.png" id="2_tex"]
+[ext_resource type="Shader" path="res://combat/feedback/hit_flash.gdshader" id="3_shader"]
+[ext_resource type="Script" path="res://combat/health.gd" id="4_health"]
+[ext_resource type="Script" path="res://combat/hurtbox.gd" id="5_hurtbox"]
+[ext_resource type="Script" path="res://combat/knockback.gd" id="6_knock"]
+[ext_resource type="Script" path="res://combat/contact_damage.gd" id="7_contact"]
+[ext_resource type="Resource" path="res://data/enemy_contact_attack.tres" id="8_attack"]
+[ext_resource type="Script" path="res://combat/feedback/hit_feedback.gd" id="9_feedback"]
+[ext_resource type="Script" path="res://enemies/enemy_health_bar.gd" id="10_bar"]
+
+[sub_resource type="ShaderMaterial" id="flash"]
+resource_local_to_scene = true
+shader = ExtResource("3_shader")
+
+[sub_resource type="CircleShape2D" id="body"]
+radius = 6.0
+
+[sub_resource type="CircleShape2D" id="hurt"]
+radius = 7.0
+
+[node name="Enemy" type="CharacterBody2D" groups=["enemies"]]
+collision_layer = 4
+collision_mask = 5
+motion_mode = 1
+script = ExtResource("1_enemy")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+material = SubResource("flash")
+position = Vector2(0, -8)
+texture = ExtResource("2_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -6)
+shape = SubResource("body")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("4_health")
+max_health = 30
+
+[node name="Hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("health")]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("5_hurtbox")
+health = NodePath("../Health")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -8)
+shape = SubResource("hurt")
+
+[node name="ContactDamage" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 8
+script = ExtResource("7_contact")
+attack = ExtResource("8_attack")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContactDamage"]
+position = Vector2(0, -8)
+shape = SubResource("hurt")
+
+[node name="Knockback" type="Node" parent="."]
+script = ExtResource("6_knock")
+
+[node name="HitFeedback" type="Node" parent="." node_paths=PackedStringArray("hurtbox", "flash_target")]
+script = ExtResource("9_feedback")
+hurtbox = NodePath("../Hurtbox")
+flash_target = NodePath("../Sprite")
+
+[node name="HealthBar" type="Node2D" parent="." node_paths=PackedStringArray("health")]
+script = ExtResource("10_bar")
+health = NodePath("../Health")

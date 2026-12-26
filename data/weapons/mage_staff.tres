@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="PackedScene" path="res://weapons/staff/orb.tscn" id="1_orb"]
+[ext_resource type="Script" path="res://weapons/behaviors/projectile_behavior.gd" id="2_behavior"]
+[ext_resource type="Script" path="res://weapons/weapon_data.gd" id="3_data"]
+[ext_resource type="Texture2D" path="res://art/weapons/staff_placeholder.png" id="4_tex"]
+[ext_resource type="Script" path="res://weapons/skills/arcane_explosion.gd" id="6_skill"]
+[ext_resource type="Resource" path="res://data/upgrades/staff_pool.tres" id="7_pool"]
+
+[sub_resource type="Resource" id="behavior"]
+script = ExtResource("2_behavior")
+projectile_scene = ExtResource("1_orb")
+explosion_radius = 32.0
+explosion_damage = 0.7
+effect_color = Color(0.55, 0.7, 1, 1)
+slow = 0.4
+slow_time = 1.5
+
+[sub_resource type="Resource" id="skill"]
+script = ExtResource("6_skill")
+skill_name = "Arcane"
+cooldown = 10.0
+
+[resource]
+script = ExtResource("3_data")
+weapon_name = "Staff"
+texture = ExtResource("4_tex")
+base_damage = 14
+crit_chance = 0.05
+knockback = 50.0
+element = 2
+attack_speed = 0.8
+attack_range = 140.0
+projectile_speed = 190.0
+behavior = SubResource("behavior")
+active_skill = SubResource("skill")
+upgrade_pool = ExtResource("7_pool")

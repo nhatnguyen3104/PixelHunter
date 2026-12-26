@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://art/enemies/guardian_placeholder.png" id="2"]
+[ext_resource type="Resource" path="res://data/enemies/guardian_behavior.tres" id="3"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Forest Guardian"
+texture = ExtResource("2")
+behavior = ExtResource("3")
+body_radius = 12.0
+max_health = 900
+move_speed = 26.0
+knockback_resistance = 1.0
+stun_immune = true
+contact_damage = 14
+attack_damage = 22
+attack_cooldown = 1.8
+xp_value = 60
+gem_count = 8
+heal_drop = 50
+spawn_weight = 0.0

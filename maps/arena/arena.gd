@@ -1,20 +1,20 @@
 class_name Arena
 extends Node2D
-## A walled rectangle with a few blocks, built from the lists below.
-## Replace the drawing with tilemaps when there is art.
+## Builds a walled map from MapData. Replace the drawing with tilemaps when
+## there is art.
 
 const WALL := 16.0
-const AREA := Rect2(-480, -320, 960, 640)
-const OBSTACLES: Array[Rect2] = [
-	Rect2(-176, -96, 32, 32), Rect2(112, 64, 64, 24), Rect2(-288, 144, 80, 24),
-	Rect2(208, -192, 32, 64), Rect2(-32, -224, 64, 24),
-]
+## Scenery drawn past the walls, so wide screens never show a bare background.
+const OUTSIDE := 400.0
+
+var map: MapData
 
 
-func _ready() -> void:
+func build(map_data: MapData) -> void:
+	map = map_data
 	var body := StaticBody2D.new()
 	add_child(body)
-	for rect in _walls() + OBSTACLES:
+	for rect in _walls() + map.obstacles:
 		var shape := RectangleShape2D.new()
 		shape.size = rect.size
 		var collision := CollisionShape2D.new()
@@ -28,34 +28,47 @@ func _ready() -> void:
 	add_child(ground)
 
 
+func area() -> Rect2:
+	return Rect2(-map.size / 2.0, map.size)
+
+
 ## True if a circle at `point` is inside the walls and clear of every block.
 func is_free(point: Vector2, radius: float) -> bool:
-	if not AREA.grow(-WALL - radius).has_point(point):
+	if not area().grow(-WALL - radius).has_point(point):
 		return false
-	for rect in OBSTACLES:
+	for rect in map.obstacles:
 		if rect.grow(radius).has_point(point):
 			return false
 	return true
 
 
 func random_point() -> Vector2:
-	var inner := AREA.grow(-WALL)
+	var inner := area().grow(-WALL)
 	return Vector2(randf_range(inner.position.x, inner.end.x), randf_range(inner.position.y, inner.end.y))
 
 
 func _walls() -> Array[Rect2]:
+	var a := area()
 	return [
-		Rect2(AREA.position.x, AREA.position.y, AREA.size.x, WALL),
-		Rect2(AREA.position.x, AREA.end.y - WALL, AREA.size.x, WALL),
-		Rect2(AREA.position.x, AREA.position.y, WALL, AREA.size.y),
-		Rect2(AREA.end.x - WALL, AREA.position.y, WALL, AREA.size.y),
+		Rect2(a.position.x, a.position.y, a.size.x, WALL),
+		Rect2(a.position.x, a.end.y - WALL, a.size.x, WALL),
+		Rect2(a.position.x, a.position.y, WALL, a.size.y),
+		Rect2(a.end.x - WALL, a.position.y, WALL, a.size.y),
 	]
 
 
 func _draw_ground(ground: Node2D) -> void:
-	ground.draw_rect(AREA, Color(0.16, 0.18, 0.24))
-	for x in range(int(AREA.position.x), int(AREA.end.x), 32):
-		for y in range(int(AREA.position.y), int(AREA.end.y), 32):
-			ground.draw_rect(Rect2(x, y, 16, 16), Color(0.18, 0.2, 0.27))
-	for rect in _walls() + OBSTACLES:
-		ground.draw_rect(rect, Color(0.38, 0.4, 0.5))
+	var a := area()
+	ground.draw_rect(a.grow(OUTSIDE), Color(0.05, 0.1, 0.07))
+	ground.draw_rect(a, map.ground_color)
+	for x in range(int(a.position.x), int(a.end.x), 32):
+		for y in range(int(a.position.y), int(a.end.y), 32):
+			ground.draw_rect(Rect2(x, y, 16, 16).intersection(a), map.detail_color)
+	for rect in map.paths:
+		ground.draw_rect(rect, Color(0.32, 0.26, 0.17))
+	if map.boss_arena.has_area():
+		ground.draw_rect(map.boss_arena, Color(0.25, 0.2, 0.18))
+		ground.draw_rect(map.boss_arena, Color(0.55, 0.3, 0.25), false, 2.0)
+	for rect in _walls() + map.obstacles:
+		ground.draw_rect(rect, map.obstacle_color)
+		ground.draw_rect(rect.grow(-3.0), map.obstacle_color.lightened(0.15))

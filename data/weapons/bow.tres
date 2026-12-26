@@ -1,23 +1,30 @@
 [gd_resource type="Resource" script_class="WeaponData" format=3]
 
-[ext_resource type="PackedScene" path="res://weapons/bow/arrow.tscn" id="1_0l383"]
-[ext_resource type="Script" path="res://weapons/behaviors/projectile_behavior.gd" id="2_redla"]
-[ext_resource type="Script" path="res://weapons/weapon_data.gd" id="3_2hkv3"]
-[ext_resource type="Texture2D" path="res://art/weapons/bow_placeholder.png" id="4_fxw16"]
-[ext_resource type="Resource" path="res://data/upgrades/bow_pool.tres" id="5_gm5bu"]
+[ext_resource type="PackedScene" path="res://weapons/bow/arrow.tscn" id="1_arrow"]
+[ext_resource type="Script" path="res://weapons/behaviors/projectile_behavior.gd" id="2_behavior"]
+[ext_resource type="Script" path="res://weapons/weapon_data.gd" id="3_data"]
+[ext_resource type="Texture2D" path="res://art/weapons/bow_placeholder.png" id="4_tex"]
+[ext_resource type="Resource" path="res://data/upgrades/bow_pool.tres" id="5_pool"]
+[ext_resource type="Script" path="res://weapons/skills/rain_of_arrows.gd" id="6_skill"]
 
-[sub_resource type="Resource" id="Resource_vk2m4"]
-script = ExtResource("2_redla")
-projectile_scene = ExtResource("1_0l383")
+[sub_resource type="Resource" id="behavior"]
+script = ExtResource("2_behavior")
+projectile_scene = ExtResource("1_arrow")
+
+[sub_resource type="Resource" id="skill"]
+script = ExtResource("6_skill")
+skill_name = "Rain"
+cooldown = 9.0
 
 [resource]
-script = ExtResource("3_2hkv3")
+script = ExtResource("3_data")
 weapon_name = "Bow"
-texture = ExtResource("4_fxw16")
+texture = ExtResource("4_tex")
 crit_chance = 0.15
 knockback = 90.0
 attack_speed = 1.5
 attack_range = 180.0
 projectile_speed = 320.0
-behavior = SubResource("Resource_vk2m4")
-upgrade_pool = ExtResource("5_gm5bu")
+behavior = SubResource("behavior")
+active_skill = SubResource("skill")
+upgrade_pool = ExtResource("5_pool")

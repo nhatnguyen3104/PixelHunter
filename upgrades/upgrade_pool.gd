@@ -4,27 +4,34 @@ extends Resource
 
 @export var upgrades: Array[Upgrade] = []
 
-static var _random := RandomNumberGenerator.new()
 
-
-## Picks up to `count` different upgrades that are not maxed out.
-## `stacks` maps upgrade id to times taken. `weights` is per rarity.
+## Picks up to `count` different upgrades that fit the weapon and are not maxed.
+## `stacks` maps upgrade id to times taken.
 static func roll(pools: Array[UpgradePool], count: int, stacks: Dictionary,
-		weights: PackedFloat32Array) -> Array[UpgradeChoice]:
+		table: RarityTable, weapon_name: String) -> Array[UpgradeChoice]:
 	var available: Array[Upgrade] = []
+	var weights: Array[float] = []
 	var seen := {}
 	for pool in pools:
 		if not pool:
 			continue
 		for upgrade in pool.upgrades:
 			var maxed: bool = upgrade.max_stacks > 0 and stacks.get(upgrade.id, 0) >= upgrade.max_stacks
-			if not maxed and not seen.has(upgrade.id):
-				seen[upgrade.id] = true
-				available.append(upgrade)
-	available.shuffle()
+			if maxed or seen.has(upgrade.id) or not upgrade.fits(weapon_name):
+				continue
+			seen[upgrade.id] = true
+			available.append(upgrade)
+			weights.append(1.0 if upgrade.weapons.is_empty() else table.weapon_bias)
 
+	var random := RandomNumberGenerator.new()
 	var choices: Array[UpgradeChoice] = []
-	for upgrade in available.slice(0, count):
-		var rarity := maxi(_random.rand_weighted(weights), 0)
-		choices.append(UpgradeChoice.new(upgrade, rarity as Upgrade.Rarity))
+	while choices.size() < count and not available.is_empty():
+		var index := maxi(random.rand_weighted(PackedFloat32Array(weights)), 0)
+		var rarity := maxi(random.rand_weighted(table.weights), 0)
+		var choice := UpgradeChoice.new(available[index], rarity as Upgrade.Rarity)
+		choice.level = stacks.get(choice.upgrade.id, 0)
+		choice.color = table.colors[rarity]
+		choices.append(choice)
+		available.remove_at(index)
+		weights.remove_at(index)
 	return choices

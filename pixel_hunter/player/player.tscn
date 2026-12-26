@@ -1,0 +1,79 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://player/player.gd" id="1_player"]
+[ext_resource type="Script" path="res://player/player_visual.gd" id="2_visual"]
+[ext_resource type="SpriteFrames" path="res://player/player_frames.tres" id="3_frames"]
+[ext_resource type="Script" path="res://combat/health.gd" id="4_health"]
+[ext_resource type="PackedScene" path="res://combat/aim/aim_controller.tscn" id="5_aim"]
+[ext_resource type="Resource" path="res://data/aim_settings.tres" id="6_settings"]
+[ext_resource type="Script" path="res://combat/hurtbox.gd" id="7_hurtbox"]
+[ext_resource type="Script" path="res://combat/knockback.gd" id="8_knock"]
+[ext_resource type="Script" path="res://combat/feedback/hit_feedback.gd" id="9_feedback"]
+[ext_resource type="Script" path="res://gameplay/pickups/pickup_collector.gd" id="10_pickup"]
+
+[sub_resource type="CircleShape2D" id="pickup"]
+radius = 40.0
+
+[sub_resource type="CircleShape2D" id="body"]
+radius = 5.0
+
+[sub_resource type="CapsuleShape2D" id="hurt"]
+radius = 5.0
+height = 16.0
+
+[node name="Player" type="CharacterBody2D" groups=["player"]]
+collision_layer = 2
+collision_mask = 1
+motion_mode = 1
+script = ExtResource("1_player")
+
+[node name="Visual" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -10)
+sprite_frames = ExtResource("3_frames")
+animation = &"idle"
+script = ExtResource("2_visual")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4)
+shape = SubResource("body")
+
+[node name="Hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("health")]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("7_hurtbox")
+health = NodePath("../Health")
+invulnerability_time = 0.6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -9)
+shape = SubResource("hurt")
+
+[node name="PickupCollector" type="Area2D" parent="."]
+collision_layer = 32
+collision_mask = 0
+monitoring = false
+script = ExtResource("10_pickup")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PickupCollector"]
+shape = SubResource("pickup")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("4_health")
+
+[node name="Knockback" type="Node" parent="."]
+script = ExtResource("8_knock")
+
+[node name="HitFeedback" type="Node" parent="." node_paths=PackedStringArray("hurtbox")]
+script = ExtResource("9_feedback")
+hurtbox = NodePath("../Hurtbox")
+number_color = Color(1, 0.4, 0.4, 1)
+
+[node name="AimController" parent="." instance=ExtResource("5_aim")]
+settings = ExtResource("6_settings")
+
+[node name="WeaponSocket" type="Node2D" parent="."]
+position = Vector2(0, -8)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+process_callback = 0

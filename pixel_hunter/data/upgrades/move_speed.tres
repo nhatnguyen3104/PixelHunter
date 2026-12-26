@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Upgrade" format=3]
+
+[ext_resource type="Script" path="res://upgrades/upgrade.gd" id="1_sbl0j"]
+
+[resource]
+script = ExtResource("1_sbl0j")
+id = &"move_speed"
+title = "Movement Speed"
+description = "+{value} movement speed"
+stat = 3
+amounts = PackedFloat32Array(0.06, 0.1, 0.15)
+max_stacks = 5

@@ -1,0 +1,8 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://enemies/behaviors/ranged_behavior.gd" id="1"]
+[ext_resource type="PackedScene" path="res://enemies/enemy_bolt.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+projectile_scene = ExtResource("2")

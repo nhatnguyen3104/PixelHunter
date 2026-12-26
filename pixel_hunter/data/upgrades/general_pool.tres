@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UpgradePool" format=3]
+
+[ext_resource type="Script" path="res://upgrades/upgrade_pool.gd" id="1_3wx4w"]
+[ext_resource type="Script" path="res://upgrades/upgrade.gd" id="2_a6r41"]
+[ext_resource type="Resource" path="res://data/upgrades/damage.tres" id="3_fg53d"]
+[ext_resource type="Resource" path="res://data/upgrades/attack_speed.tres" id="4_8spi2"]
+[ext_resource type="Resource" path="res://data/upgrades/max_hp.tres" id="5_y8pxp"]
+[ext_resource type="Resource" path="res://data/upgrades/move_speed.tres" id="6_ummmd"]
+[ext_resource type="Resource" path="res://data/upgrades/crit_chance.tres" id="7_3av8c"]
+
+[resource]
+script = ExtResource("1_3wx4w")
+upgrades = Array[ExtResource("2_a6r41")]([ExtResource("3_fg53d"), ExtResource("4_8spi2"), ExtResource("5_y8pxp"), ExtResource("6_ummmd"), ExtResource("7_3av8c")])

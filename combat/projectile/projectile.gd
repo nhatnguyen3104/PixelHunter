@@ -5,6 +5,9 @@ extends Area2D
 
 ## For upgrades and effects that react to a hit.
 signal hit(hurtbox: Hurtbox, info: DamageInfo)
+## Emitted once when the projectile is used up. `direct` is null unless a
+## target stopped it.
+signal ended(at: Vector2, direct: Hurtbox)
 
 @export_range(1.0, 1000.0) var speed := 200.0
 ## Seconds.
@@ -17,6 +20,7 @@ var direction := Vector2.RIGHT
 
 var _age := 0.0
 var _hits: Array[Hurtbox] = []
+var _done := false
 
 
 func _ready() -> void:
@@ -33,7 +37,7 @@ func launch(from: Vector2, toward: Vector2) -> void:
 
 func _physics_process(delta: float) -> void:
 	if _age >= lifetime:
-		queue_free()
+		_finish()
 		return
 	var step := minf(delta, lifetime - _age)
 	position += direction * speed * step
@@ -42,20 +46,29 @@ func _physics_process(delta: float) -> void:
 
 # Only walls and other solid world bodies are in the mask.
 func _on_body_entered(_body: Node2D) -> void:
-	queue_free()
+	_finish()
 
 
 func _on_area_entered(area: Area2D) -> void:
 	var hurtbox := area as Hurtbox
 	# One projectile damages a target once, even if it overlaps it again.
-	if not hurtbox or is_queued_for_deletion() or hurtbox in _hits:
+	if not hurtbox or _done or hurtbox in _hits:
 		return
 	_hits.append(hurtbox)
 	var info := attack.roll(direction)
 	if not hurtbox.receive_hit(info):
 		return
 	hit.emit(hurtbox, info)
+	Burst.spawn(get_parent(), global_position, 6.0, Color.WHITE, 0.15)
 	if pierce <= 0:
-		queue_free()
+		_finish(hurtbox)
 	else:
 		pierce -= 1
+
+
+func _finish(direct: Hurtbox = null) -> void:
+	if _done:
+		return
+	_done = true
+	ended.emit(global_position, direct)
+	queue_free()

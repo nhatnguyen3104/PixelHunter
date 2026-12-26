@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="Script" path="res://gameplay/gameplay.gd" id="1_script"]
 [ext_resource type="PackedScene" path="res://ui/hud/gameplay_hud.tscn" id="2_hud"]
@@ -12,11 +12,12 @@
 [ext_resource type="Resource" path="res://data/upgrades/general_pool.tres" id="10_pool"]
 [ext_resource type="PackedScene" path="res://ui/level_up/level_up_screen.tscn" id="11_screen"]
 [ext_resource type="Script" path="res://gameplay/spawner/enemy_spawner.gd" id="12_spawner"]
-[ext_resource type="PackedScene" path="res://enemies/enemy.tscn" id="13_enemy"]
+[ext_resource type="Resource" path="res://data/modes/stage_1.tres" id="13_config"]
 
 [node name="Gameplay" type="Node2D"]
 y_sort_enabled = true
 script = ExtResource("1_script")
+config = ExtResource("13_config")
 starting_weapon = ExtResource("7_bow")
 
 [node name="Arena" parent="." instance=ExtResource("4_arena")]
@@ -33,7 +34,6 @@ script = ExtResource("3_input")
 
 [node name="EnemySpawner" type="Node" parent="."]
 script = ExtResource("12_spawner")
-enemy_scene = ExtResource("13_enemy")
 
 [node name="Experience" type="Node" parent="."]
 script = ExtResource("8_xp")

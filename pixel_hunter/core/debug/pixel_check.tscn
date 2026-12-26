@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/debug/pixel_check.gd" id="1_check"]
+
+[node name="PixelCheck" type="Node2D"]
+script = ExtResource("1_check")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Info" type="Label" parent="HUD"]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 624.0
+offset_bottom = 39.0

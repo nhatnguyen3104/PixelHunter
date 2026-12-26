@@ -1,13 +1,24 @@
 [gd_resource type="Resource" script_class="UpgradePool" format=3]
 
-[ext_resource type="Script" path="res://upgrades/upgrade_pool.gd" id="1_3wx4w"]
-[ext_resource type="Script" path="res://upgrades/upgrade.gd" id="2_a6r41"]
-[ext_resource type="Resource" path="res://data/upgrades/damage.tres" id="3_fg53d"]
-[ext_resource type="Resource" path="res://data/upgrades/attack_speed.tres" id="4_8spi2"]
-[ext_resource type="Resource" path="res://data/upgrades/max_hp.tres" id="5_y8pxp"]
-[ext_resource type="Resource" path="res://data/upgrades/move_speed.tres" id="6_ummmd"]
-[ext_resource type="Resource" path="res://data/upgrades/crit_chance.tres" id="7_3av8c"]
+[ext_resource type="Script" path="res://upgrades/upgrade_pool.gd" id="pool"]
+[ext_resource type="Script" path="res://upgrades/upgrade.gd" id="upgrade"]
+[ext_resource type="Resource" path="res://data/upgrades/damage.tres" id="damage"]
+[ext_resource type="Resource" path="res://data/upgrades/attack_speed.tres" id="attack_speed"]
+[ext_resource type="Resource" path="res://data/upgrades/crit_chance.tres" id="crit_chance"]
+[ext_resource type="Resource" path="res://data/upgrades/crit_damage.tres" id="crit_damage"]
+[ext_resource type="Resource" path="res://data/upgrades/projectiles.tres" id="projectiles"]
+[ext_resource type="Resource" path="res://data/upgrades/pierce.tres" id="pierce"]
+[ext_resource type="Resource" path="res://data/upgrades/max_hp.tres" id="max_hp"]
+[ext_resource type="Resource" path="res://data/upgrades/defense.tres" id="defense"]
+[ext_resource type="Resource" path="res://data/upgrades/regen.tres" id="regen"]
+[ext_resource type="Resource" path="res://data/upgrades/damage_reduction.tres" id="damage_reduction"]
+[ext_resource type="Resource" path="res://data/upgrades/move_speed.tres" id="move_speed"]
+[ext_resource type="Resource" path="res://data/upgrades/dodge.tres" id="dodge"]
+[ext_resource type="Resource" path="res://data/upgrades/frost.tres" id="frost"]
+[ext_resource type="Resource" path="res://data/upgrades/fire.tres" id="fire"]
+[ext_resource type="Resource" path="res://data/upgrades/poison.tres" id="poison"]
+[ext_resource type="Resource" path="res://data/upgrades/lightning.tres" id="lightning"]
 
 [resource]
-script = ExtResource("1_3wx4w")
-upgrades = Array[ExtResource("2_a6r41")]([ExtResource("3_fg53d"), ExtResource("4_8spi2"), ExtResource("5_y8pxp"), ExtResource("6_ummmd"), ExtResource("7_3av8c")])
+script = ExtResource("pool")
+upgrades = Array[ExtResource("upgrade")]([ExtResource("damage"), ExtResource("attack_speed"), ExtResource("crit_chance"), ExtResource("crit_damage"), ExtResource("projectiles"), ExtResource("pierce"), ExtResource("max_hp"), ExtResource("defense"), ExtResource("regen"), ExtResource("damage_reduction"), ExtResource("move_speed"), ExtResource("dodge"), ExtResource("frost"), ExtResource("fire"), ExtResource("poison"), ExtResource("lightning")])

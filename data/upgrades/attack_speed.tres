@@ -1,12 +1,17 @@
 [gd_resource type="Resource" script_class="Upgrade" format=3]
 
-[ext_resource type="Script" path="res://upgrades/upgrade.gd" id="1_gfumj"]
+[ext_resource type="Script" path="res://upgrades/upgrade.gd" id="1"]
+[ext_resource type="Texture2D" path="res://art/icons/offensive_placeholder.png" id="2"]
 
 [resource]
-script = ExtResource("1_gfumj")
+script = ExtResource("1")
 id = &"attack_speed"
 title = "Attack Speed"
 description = "+{value} attack speed"
+icon = ExtResource("2")
+category = 0
 stat = 1
-amounts = PackedFloat32Array(0.1, 0.18, 0.3)
+amounts = PackedFloat32Array(0.1, 0.15, 0.22, 0.32)
+is_percent = true
 max_stacks = 8
+weapons = PackedStringArray()

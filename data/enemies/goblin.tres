@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://art/enemies/goblin_placeholder.png" id="2"]
+[ext_resource type="Resource" path="res://data/enemies/chase.tres" id="3"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Goblin"
+texture = ExtResource("2")
+behavior = ExtResource("3")
+max_health = 30
+move_speed = 42.0
+contact_damage = 10
+xp_value = 3
+unlock_time = 20.0
+spawn_weight = 4.0

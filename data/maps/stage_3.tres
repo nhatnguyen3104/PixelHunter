@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="MapData" format=3]
+
+[ext_resource type="Script" path="res://maps/map_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+size = Vector2(960, 720)
+obstacles = Array[Rect2]([Rect2(-240, -200, 160, 24), Rect2(-240, -176, 24, 104), Rect2(96, -200, 144, 24), Rect2(216, -176, 24, 104), Rect2(-240, 80, 24, 120), Rect2(-216, 176, 120, 24), Rect2(216, 80, 24, 120), Rect2(96, 176, 120, 24), Rect2(-24, -104, 48, 24), Rect2(-24, 88, 48, 24)])
+paths = Array[Rect2]([Rect2(-96, -64, 192, 128)])
+player_spawn = Vector2(0, 0)
+enemy_spawns = PackedVector2Array(-424, -304, 0, -304, 424, -304, -424, 0, 424, 0, -424, 304, 0, 304, 424, 304)
+treasures = PackedVector2Array(-180, -140, 180, 140, 400, -290)
+boss_spawn = Vector2(0, 0)

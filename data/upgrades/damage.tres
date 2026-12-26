@@ -1,10 +1,17 @@
 [gd_resource type="Resource" script_class="Upgrade" format=3]
 
-[ext_resource type="Script" path="res://upgrades/upgrade.gd" id="1_ep6jo"]
+[ext_resource type="Script" path="res://upgrades/upgrade.gd" id="1"]
+[ext_resource type="Texture2D" path="res://art/icons/offensive_placeholder.png" id="2"]
 
 [resource]
-script = ExtResource("1_ep6jo")
+script = ExtResource("1")
 id = &"damage"
 title = "Damage"
 description = "+{value} damage"
-amounts = PackedFloat32Array(0.15, 0.25, 0.4)
+icon = ExtResource("2")
+category = 0
+stat = 0
+amounts = PackedFloat32Array(0.12, 0.18, 0.26, 0.4)
+is_percent = true
+max_stacks = 0
+weapons = PackedStringArray()

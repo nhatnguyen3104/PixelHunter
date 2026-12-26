@@ -1,13 +1,11 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://enemies/enemy.gd" id="1_enemy"]
-[ext_resource type="Texture2D" path="res://art/enemies/brute_placeholder.png" id="2_tex"]
 [ext_resource type="Shader" path="res://combat/feedback/hit_flash.gdshader" id="3_shader"]
 [ext_resource type="Script" path="res://combat/health.gd" id="4_health"]
 [ext_resource type="Script" path="res://combat/hurtbox.gd" id="5_hurtbox"]
 [ext_resource type="Script" path="res://combat/knockback.gd" id="6_knock"]
 [ext_resource type="Script" path="res://combat/contact_damage.gd" id="7_contact"]
-[ext_resource type="Resource" path="res://data/enemy_contact_attack.tres" id="8_attack"]
 [ext_resource type="Script" path="res://combat/feedback/hit_feedback.gd" id="9_feedback"]
 [ext_resource type="Script" path="res://enemies/enemy_health_bar.gd" id="10_bar"]
 
@@ -30,7 +28,6 @@ script = ExtResource("1_enemy")
 [node name="Sprite" type="Sprite2D" parent="."]
 material = SubResource("flash")
 position = Vector2(0, -8)
-texture = ExtResource("2_tex")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -6)
@@ -55,7 +52,6 @@ shape = SubResource("hurt")
 collision_layer = 0
 collision_mask = 8
 script = ExtResource("7_contact")
-attack = ExtResource("8_attack")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ContactDamage"]
 position = Vector2(0, -8)

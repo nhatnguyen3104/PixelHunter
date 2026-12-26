@@ -1,7 +1,9 @@
 [gd_resource type="Resource" script_class="UpgradePool" format=3]
 
-[ext_resource type="Script" path="res://upgrades/upgrade_pool.gd" id="1_rsxpp"]
-[ext_resource type="Script" path="res://upgrades/upgrade.gd" id="2_w3x0g"]
+[ext_resource type="Script" path="res://upgrades/upgrade_pool.gd" id="pool"]
+[ext_resource type="Script" path="res://upgrades/upgrade.gd" id="upgrade"]
+[ext_resource type="Resource" path="res://data/upgrades/explosive_arrow.tres" id="explosive_arrow"]
 
 [resource]
-script = ExtResource("1_rsxpp")
+script = ExtResource("pool")
+upgrades = Array[ExtResource("upgrade")]([ExtResource("explosive_arrow")])

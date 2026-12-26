@@ -1,0 +1,45 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://gameplay/gameplay.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://ui/hud/gameplay_hud.tscn" id="2_hud"]
+[ext_resource type="Script" path="res://core/input/player_input.gd" id="3_input"]
+[ext_resource type="PackedScene" path="res://maps/arena/arena.tscn" id="4_arena"]
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="5_player"]
+[ext_resource type="Script" path="res://combat/aim/aim_indicator.gd" id="6_indicator"]
+[ext_resource type="Resource" path="res://data/weapons/bow.tres" id="7_bow"]
+[ext_resource type="Script" path="res://gameplay/progression/experience.gd" id="8_xp"]
+[ext_resource type="Script" path="res://gameplay/progression/level_up_controller.gd" id="9_levelup"]
+[ext_resource type="Resource" path="res://data/upgrades/general_pool.tres" id="10_pool"]
+[ext_resource type="PackedScene" path="res://ui/level_up/level_up_screen.tscn" id="11_screen"]
+[ext_resource type="Script" path="res://gameplay/spawner/enemy_spawner.gd" id="12_spawner"]
+[ext_resource type="PackedScene" path="res://enemies/enemy.tscn" id="13_enemy"]
+
+[node name="Gameplay" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_script")
+starting_weapon = ExtResource("7_bow")
+
+[node name="Arena" parent="." instance=ExtResource("4_arena")]
+
+[node name="Player" parent="." instance=ExtResource("5_player")]
+
+[node name="AimIndicator" type="Node2D" parent="."]
+script = ExtResource("6_indicator")
+
+[node name="HUD" parent="." instance=ExtResource("2_hud")]
+
+[node name="PlayerInput" type="Node" parent="."]
+script = ExtResource("3_input")
+
+[node name="EnemySpawner" type="Node" parent="."]
+script = ExtResource("12_spawner")
+enemy_scene = ExtResource("13_enemy")
+
+[node name="Experience" type="Node" parent="."]
+script = ExtResource("8_xp")
+
+[node name="LevelUpController" type="Node" parent="."]
+script = ExtResource("9_levelup")
+general_pool = ExtResource("10_pool")
+
+[node name="LevelUpScreen" parent="." instance=ExtResource("11_screen")]

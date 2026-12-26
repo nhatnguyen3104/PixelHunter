@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Upgrade" format=3]
+
+[ext_resource type="Script" path="res://upgrades/upgrade.gd" id="1"]
+[ext_resource type="Texture2D" path="res://art/icons/elemental_placeholder.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"poison"
+title = "Poison"
+description = "Stacking poison: {value} of damage each second"
+icon = ExtResource("2")
+category = 3
+stat = 14
+amounts = PackedFloat32Array(0.04, 0.06, 0.09, 0.14)
+is_percent = true
+max_stacks = 4
+weapons = PackedStringArray()

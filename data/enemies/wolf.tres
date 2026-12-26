@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://art/enemies/wolf_placeholder.png" id="2"]
+[ext_resource type="Resource" path="res://data/enemies/charge.tres" id="3"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Wild Wolf"
+texture = ExtResource("2")
+behavior = ExtResource("3")
+max_health = 26
+move_speed = 46.0
+contact_damage = 12
+attack_cooldown = 1.5
+xp_value = 4
+unlock_time = 35.0
+spawn_weight = 3.0
